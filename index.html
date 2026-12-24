@@ -354,28 +354,28 @@ function stickerHTML(s){
 
 /* ---- слайды ---- */
 const S=[];
-S.push({theme:'lime',start:true,html:`<section class="slide center">${kick('Ваш групповой чат · 2026')}<h1>Год, который<br>мы <em>написали</em><br>вместе.</h1><p>14 782 сообщения, тысячи реакций и стикеры, которые уже стали частью вашей истории.</p><div><button class="btn" id="start">Начать Wrapped →</button></div><p class="note">Лучше смотреть со звуком. Музыку можно включить или выключить в любой момент.</p></section>`});
+S.push({theme:'lime',start:true,html:`<section class="slide center">${kick('Наш групповой чат · 2026')}<h1>Год, который<br>мы <em>написали</em><br>вместе.</h1><p>14 782 сообщения, тысячи реакций, милллионы стикеров, которые уже стали частью нашей истории.</p><div><button class="btn" id="start">Начать Wrapped →</button></div><p class="note">Лучше смотреть со звуком. Музыку можно включить или выключить в любой момент.</p></section>`});
 
-S.push({theme:'pink',html:`<section class="slide center">${kick('Это было громко')}<div class="big">${cnt(DATA.total)}</div><h2>сообщений за год</h2><p>И это только сообщения. За ними — ваши разговоры, мемы, планы, приколы и бесконечные стикеры.</p><div><span class="tagpill">✦ ${DATA.members} активных участников</span><span class="tagpill">✦ 12 месяцев</span></div></section>`});
+S.push({theme:'pink',html:`<section class="slide center">${kick('Это было громко')}<div class="big">${cnt(DATA.total)}</div><h2>сообщений за год</h2><p>И это только сообщения. За ними — наши разговоры, мемы, планы, приколы и бесконечные стикеры.</p><div><span class="tagpill">✦ ${DATA.members} активных участников</span><span class="tagpill">✦ 12 месяцев</span></div></section>`});
 
-S.push({theme:'sky',html:`<section class="slide">${kick('Кто держал чат в тонусе')}<h2>Главные <em>голоса</em><br>года</h2><p class="lead">Рейтинг по количеству отправленных сообщений.</p>${podium(DATA.participants.slice().sort((a,b)=>b.messages-a.messages).map(x=>({name:x.name,value:x.messages})))}</section>`});
+S.push({theme:'sky',html:`<section class="slide">${kick('Кто держал чат в тонусе')}<h2>Главные <em>воздуханы</em><br>года</h2><p class="lead">Рейтинг по количеству отправленных сообщений.</p>${podium(DATA.participants.slice().sort((a,b)=>b.messages-a.messages).map(x=>({name:x.name,value:x.messages})))}</section>`});
 
 S.push({theme:'yellow',html:`<section class="slide split"><div>${kick('Ритм года')}<h2>Май был<br>на <em>максималках.</em></h2><div class="big sm">${cnt(2987)}</div><p>Сообщений за май — самый активный месяц 2026 года.</p></div><div>${cols(DATA.monthly)}</div></section>`});
 
 S.push({theme:'dark',html:`<section class="slide center">${kick('Абсолютный рекорд')}<div class="big accent">754</div><h2>сообщения за один день</h2><p>27 июля чат выдал свой исторический максимум. Из них <b>743 — стикеры</b>. Разговор? Необязательно. Реакция? Обязательно.</p><div><span class="tagpill">🏆 День стикерного апокалипсиса</span></div></section>`});
 
-S.push({theme:'lilac',html:`<section class="slide">${kick('Медиа по типам')}<h2>Ваш язык общения —<br><em>визуальный.</em></h2><p>${fmt(DATA.totalMedia)} медиа-сообщений. Вот из чего они состояли.</p>${segHTML(DATA.mediaTypes)}</section>`});
+S.push({theme:'lilac',html:`<section class="slide">${kick('Медиа по типам')}<h2>Наш язык общения —<br><em>визуальный.</em></h2><p>${fmt(DATA.totalMedia)} медиа-сообщений. Вот из чего они состояли.</p>${segHTML(DATA.mediaTypes)}</section>`});
 
 S.push({theme:'mint',html:`<section class="slide">${kick('Кто чаще отправлял медиа')}<h2>Медиа-двигатели<br><em>чата.</em></h2><p class="lead">Кто чаще остальных отправлял стикеры, фото, голосовые и видео.</p>${hbars(DATA.mediaAuthors)}</section>`});
 
 S.push({theme:'orange',html:`<section class="slide">${kick('Стикерная культура')}<h2>Топ-10<br><em>стикеров</em> года.</h2><p class="lead">Самые часто отправляемые изображения и анимированные стикеры — по совпадению файлов в экспорте.</p><div class="stickers stagger">${DATA.topStickers.map(stickerHTML).join('')}</div></section>`});
 
-S.push({theme:'blue',html:`<section class="slide center">${kick('Ваш словарь 2026')}<h2>Топ-10<br><em>слов</em> чата.</h2><div class="wordcloud stagger">${DATA.topWords.map((x,i)=>`<span class="word" style="font-size:${Math.max(15,32-i*1.7)}px">${x.word}<sup>${x.count}</sup></span>`).join('')}</div></section>`});
+S.push({theme:'blue',html:`<section class="slide center">${kick('Наш словарь 2026')}<h2>Топ-10<br><em>слов</em> чата.</h2><div class="wordcloud stagger">${DATA.topWords.map((x,i)=>`<span class="word" style="font-size:${Math.max(15,32-i*1.7)}px">${x.word}<sup>${x.count}</sup></span>`).join('')}</div></section>`});
 
-S.push({theme:'dark',html:`<section class="slide center">${kick('Персональные итоги · 9 легенд')}<div class="collage stagger">${DATA.participants.map(x=>`<img src="${PERSON_PHOTOS[x.name]}" alt="${x.name}">`).join('')}</div><h2>У каждого —<br>свой <em>почерк.</em></h2><p>но все мы русалки</p></section>`});
+S.push({theme:'dark',html:`<section class="slide center">${kick('Персональные итоги · 9 русалок')}<div class="collage stagger">${DATA.participants.map(x=>`<img src="${PERSON_PHOTOS[x.name]}" alt="${x.name}">`).join('')}</div><h2>У каждого —<br>свой <em>почерк.</em></h2><p>но все мы русалки</p></section>`});
 
 const titles=['Токсичный хейтер','В этом году без желтого свитера','Ребят, я же плохо пою?','Сестра Мариям','Статус: Открываю холодильник','Русалка с какао','Нишевый гений','Милая киса, пушистые лапки','Работник караоке'];
-const tags=['Больше всех сообщений','В топе по активности','Стабильный участник','Часто подхватывает темы','Яркий голос чата','Сильна в диалогах','Медиа и общение','Каждое сообщение на счету','Своя атмосфера'];
+const tags=['Автор Wrapped','Гийом, Джон или Эллиот','Не напрашивается на комплименты','Ненавидит следующего участника','Ненавидит предыдущего участника','Забыла как её зовут','Лишь бы не читать беседу','Каждое сообщение на счету','Своя атмосфера'];
 const personThemes=['pink','sky','yellow','mint','lilac','orange','coral','lime','blue'];
 const maxMsgs=Math.max(...DATA.participants.map(p=>p.messages));
 DATA.participants.forEach((x,i)=>{
